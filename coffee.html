@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coffee Beans — Dimitri's Coffee</title>
+<meta name="description" content="Single farms, single origins and house blends — roasted in Amman, sold by the 250g bag.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/carousel.css">
+</head>
+<body class="page">
+
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+  <symbol id="star" viewBox="0 0 24 24">
+    <path d="M12 0 13.8 9 21 3.5 15.5 10.7 24 12 15.5 13.3 21 20.5 13.8 15 12 24 10.2 15 3 20.5 8.5 13.3 0 12 8.5 10.7 3 3.5 10.2 9Z"/>
+  </symbol>
+</svg>
+
+<header class="nav">
+  <a href="index.html" aria-label="Dimitri's Coffee — home">
+    <img class="nav__logo" src="assets/brand/dimitris-logo.svg" alt="Dimitri's Coffee">
+  </a>
+  <nav>
+    <ul class="nav__links">
+      <li><a href="index.html#story">Our Story</a></li>
+      <li><a href="coffee.html" aria-current="page">Coffee</a></li>
+      <li><a href="#locations">Locations</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+  <a class="btn" href="#locations">Find us</a>
+</header>
+
+<main class="page__body">
+  <section class="shell">
+
+    <p class="eyebrow"><svg class="star"><use href="#star"/></svg> Coffee beans</p>
+
+    <div class="page__head">
+      <h1 class="page__title">Seven bags,<br>one roastery</h1>
+      <p class="page__lede">Single farms, single origins, and the two blends Amman keeps
+         coming back for. Every one of them roasted on the machine the brothers built.</p>
+    </div>
+
+    <!-- Magnetic dock. Ordered warm to cool by the ink on each label, so the row
+         reads as one gradient before you touch it. --shot is the cut-out pack,
+         --glow is a wash of that pack's own label colour. -->
+    <div class="bars"
+         data-collapsed-width="110" data-hover-width="210"
+         data-collapsed-height="400" data-hover-height="460"
+         data-open-size="520" data-gap="12" data-influence="220">
+
+      <div class="bars__backdrop"></div>
+
+      <button class="bar" aria-expanded="false" style="
+        --shot: url('/assets/products/local-blend-cut.webp');
+        --glow: radial-gradient(120% 78% at 50% 26%, #AC091933, transparent 72%);">
+        <span class="bar__spine"><span class="bar__country">Local Blend</span></span>
+        <span class="bar__detail">
+          <span class="bar__origin">Local Blend</span>
+          <span class="bar__meta">Jordan &middot; Roasted for Turkish coffee</span>
+          <span class="bar__spec"><b>Grade</b> Specialty</span>
+          <span class="bar__notes">Fruity, sweet, floral aroma. Ground fine for the
+             rakwa — this is the one that ends up on Jordanian tables.</span>
+          <span class="bar__price">8.50 JOD <span>&middot; 250 g</span></span>
+        </span>
+      </button>
+
+      <button class="bar" aria-expanded="false" style="
+        --shot: url('/assets/products/peru-cut.webp');
+        --glow: radial-gradient(120% 78% at 50% 26%, #FEDD5D2E, transparent 72%);">
+        <span class="bar__spine"><span class="bar__country">Peru</span></span>
+        <span class="bar__detail">
+          <span class="bar__origin">Peru</span>
+          <span class="bar__meta">Finca Cascadas &middot; Single farm &middot; Medium roast</span>
+          <span class="bar__spec">
+            <b>Washed</b><b>1,500 m</b><b>Catuai &middot; Typica &middot; Caturra</b><b>Harvest 9/2024</b>
+          </span>
+          <span class="bar__notes">Pear, nutmeg, green tea. Gentle and clean —
+             the easiest of the single farms to get right at home.</span>
+          <span class="bar__price">8.50 JOD <span>&middot; 250 g</span></span>
+        </span>
+      </button>
+
+      <button class="bar" aria-expanded="false" style="
+        --shot: url('/assets/products/cafe-espresso-cut.webp');
+        --glow: radial-gradient(120% 78% at 50% 26%, #A3A39130, transparent 72%);">
+        <span class="bar__spine"><span class="bar__country">Café Espresso</span></span>
+        <span class="bar__detail">
+          <span class="bar__origin">Café Espresso</span>
+          <span class="bar__meta">House blend &middot; قهوة اسبريسو</span>
+          <span class="bar__spec"><b>Built for the machine</b></span>
+          <span class="bar__notes">Rich body, balanced sweetness and acidity. The blend
+             the bars pull all day — steady through milk, sweet on its own.</span>
+          <span class="bar__price">7.00 JOD <span>&middot; 250 g</span></span>
+        </span>
+      </button>
+
+      <button class="bar" aria-expanded="false" style="
+        --shot: url('/assets/products/mexico-cut.webp');
+        --glow: radial-gradient(120% 78% at 50% 26%, #22654136, transparent 72%);">
+        <span class="bar__spine"><span class="bar__country">Mexico</span></span>
+        <span class="bar__detail">
+          <span class="bar__origin">Mexico</span>
+          <span class="bar__meta">La Reserva &middot; Single farm &middot; Medium roast</span>
+          <span class="bar__spec">
+            <b>Natural</b><b>1,000 m</b><b>Obata</b><b>Harvest 3/2025</b>
+          </span>
+          <span class="bar__notes">Cherry, cranberry, almond. Dried on the fruit,
+             so the sweetness arrives before the roast does.</span>
+          <span class="bar__price">10.00 JOD <span>&middot; 250 g</span></span>
+        </span>
+      </button>
+
+      <button class="bar" aria-expanded="false" style="
+        --shot: url('/assets/products/colombia-cut.webp');
+        --glow: radial-gradient(120% 78% at 50% 26%, #47777D36, transparent 72%);">
+        <span class="bar__spine"><span class="bar__country">Colombia</span></span>
+        <span class="bar__detail">
+          <span class="bar__origin">Colombia</span>
+          <span class="bar__meta">Chambaku &middot; Single farm &middot; Light roast</span>
+          <span class="bar__spec">
+            <b>Carbonic maceration natural</b><b>1,650 m</b><b>Caturra &middot; Castillo &middot; Gesha</b><b>Harvest 9/2025</b>
+          </span>
+          <span class="bar__notes">Apricot, sage, black raisin. Fermented in sealed
+             tanks before drying — the strangest and best thing on the shelf.</span>
+          <span class="bar__price">12.00 JOD <span>&middot; 250 g</span></span>
+        </span>
+      </button>
+
+      <button class="bar" aria-expanded="false" style="
+        --shot: url('/assets/products/ethiopia-cut.webp');
+        --glow: radial-gradient(120% 78% at 50% 26%, #32446B3D, transparent 72%);">
+        <span class="bar__spine"><span class="bar__country">Ethiopia</span></span>
+        <span class="bar__detail">
+          <span class="bar__origin">Ethiopia</span>
+          <span class="bar__meta">Banko Taratu, Gedeb &middot; Single origin &middot; Dark roast</span>
+          <span class="bar__spec">
+            <b>Double fermented washed</b><b>2,100 m</b><b>74112 &middot; 74110</b><b>Harvest 11/2025</b>
+          </span>
+          <span class="bar__notes">Clementine, jasmine, dark chocolate. Grown higher
+             than anything else we buy, and it tastes like the altitude.</span>
+          <span class="bar__price">11.00 JOD <span>&middot; 250 g</span></span>
+        </span>
+      </button>
+
+      <button class="bar" aria-expanded="false" style="
+        --shot: url('/assets/products/turkish-blend-cut.webp');
+        --glow: radial-gradient(120% 78% at 50% 26%, #1B2B5344, transparent 72%);">
+        <span class="bar__spine"><span class="bar__country">D&rsquo;s Turkish</span></span>
+        <span class="bar__detail">
+          <span class="bar__origin">D&rsquo;s Turkish Blend</span>
+          <span class="bar__meta">House blend &middot; 100% arabica</span>
+          <span class="bar__spec"><b>Ground for the rakwa</b></span>
+          <span class="bar__notes">The half-kilo bag. Bought by the household,
+             not the cup — and refilled more often than anything else here.</span>
+          <span class="bar__price">8.50 JOD <span>&middot; 500 g</span></span>
+        </span>
+      </button>
+
+    </div>
+
+    <p class="bars__hint">
+      <span class="hint--pointer">Hover to browse &middot; click to open</span>
+      <span class="hint--touch">Swipe &middot; tap to open</span>
+    </p>
+
+  </section>
+
+  <footer class="foot shell">
+    <p class="foot__note">Concept design — not the official Dimitri's Coffee website.
+       Product photography, names, specs and prices belong to Dimitri's Coffee.</p>
+    <p>Amman, Jordan</p>
+  </footer>
+</main>
+
+<script src="js/carousel.js"></script>
+</body>
+</html>

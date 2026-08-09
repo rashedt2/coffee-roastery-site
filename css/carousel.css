@@ -1,0 +1,197 @@
+/* ==========================================================================
+   Magnetic carousel — thin origin bars that magnify toward the cursor.
+   Widths/heights are written by js/carousel.js; everything else lives here.
+   ========================================================================== */
+
+.bars {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 560px;   /* caps how large an opened bar may grow — see measure() */
+  margin-top: var(--space-lg);
+}
+
+/* Covers the viewport so a click anywhere closes — fixed, not a negative
+   inset, which would widen the document and trigger horizontal scroll. */
+.bars__backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+.bars.is-open .bars__backdrop { pointer-events: auto; }
+
+/* --- a bar --------------------------------------------------------------- */
+.bar {
+  flex: none;
+  position: relative;
+  z-index: 2;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  overflow: hidden;
+  cursor: pointer;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  will-change: width, height;
+
+  /* Two layers: the cut-out bag on top, a wash of the label's own ink below.
+     Collapsed, the bag is scaled past the bar so only its centre column shows;
+     opening scales it down until the whole pack is visible. Both background-size
+     and background-position animate, so that reads as a smooth pull-back. */
+  background-image: var(--shot), var(--glow);
+  background-repeat: no-repeat, no-repeat;
+  background-size: auto 96%, cover;
+  background-position: 50% 16%, center;
+
+  /* Hover magnify is driven frame-by-frame in JS, so only the open/close
+     properties get a CSS transition — otherwise the two fight each other. */
+  transition: filter var(--dur-mid) var(--ease-out),
+              opacity var(--dur-mid) var(--ease-out),
+              border-color var(--dur-mid) var(--ease-out),
+              background-size var(--dur-mid) var(--ease-out),
+              background-position var(--dur-mid) var(--ease-out);
+}
+.bars.is-open .bar { transition: width var(--dur-mid) var(--ease-out),
+                                 height var(--dur-mid) var(--ease-out),
+                                 filter var(--dur-mid) var(--ease-out),
+                                 opacity var(--dur-mid) var(--ease-out),
+                                 background-size var(--dur-mid) var(--ease-out),
+                                 background-position var(--dur-mid) var(--ease-out); }
+
+.bar.is-active { background-size: auto 68%, cover; background-position: 50% 20%; }
+
+.bar:focus-visible { outline: 2px solid var(--brand-red); outline-offset: 3px; }
+
+/* dimmed siblings while one bar is open */
+.bars.is-open .bar { filter: blur(3px); opacity: 0.45; }
+.bars.is-open .bar.is-active { filter: none; opacity: 1; z-index: 3; border-color: var(--border-lit); }
+
+/* --- collapsed face: origin set vertically along the bar ----------------- */
+.bar__spine {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: end;
+  justify-items: center;
+  padding-bottom: 1.25rem;
+  background: linear-gradient(180deg, transparent 45%, rgba(0,0,0,.82) 100%);
+  transition: opacity var(--dur-mid) var(--ease-out);
+}
+.bar__country {
+  writing-mode: vertical-rl;
+  rotate: 180deg;
+  font-family: var(--font-mono);
+  font-size: var(--step-label);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text);
+  white-space: nowrap;
+}
+.bar.is-active .bar__spine { opacity: 0; }
+
+/* --- opened face: name + notes fade up over the image -------------------- */
+.bar__detail {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: var(--space-md);
+  display: grid;
+  gap: 0.4rem;
+  background: linear-gradient(180deg, transparent, rgba(0,0,0,.9) 55%);
+  opacity: 0;
+  translate: 0 12px;
+  transition: opacity var(--dur-mid) var(--ease-out), translate var(--dur-mid) var(--ease-out);
+  pointer-events: none;
+}
+.bar.is-active .bar__detail { opacity: 1; translate: 0 0; transition-delay: 120ms; }
+
+.bar__origin {
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.2vw, 2rem);
+  line-height: 1;
+  text-transform: uppercase;
+}
+.bar__meta {
+  font-family: var(--font-mono);
+  font-size: var(--step-label);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--crema);
+}
+
+/* spec rows lifted straight off the printed label */
+.bar__spec {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.1rem;
+  margin-top: 0.15rem;
+  font-family: var(--font-mono);
+  font-size: var(--step-label);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+.bar__spec b { font-weight: 400; color: var(--text-muted); }
+
+.bar__price {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  letter-spacing: 0.1em;
+  color: var(--text);
+  margin-top: 0.25rem;
+}
+.bar__price span { color: var(--text-faint); }
+.bar__notes {
+  display: block;          /* spans, because a <button> may not contain <p> */
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+  max-width: 44ch;
+}
+.bar__origin, .bar__meta { display: block; }
+
+.bars__hint {
+  margin-top: var(--space-sm);
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: var(--step-label);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  transition: opacity var(--dur-mid) var(--ease-out);
+}
+.bars.is-open ~ .bars__hint { opacity: 0; }
+
+/* say "hover/click" only where there is a pointer to hover with */
+.hint--touch { display: none; }
+@media (hover: none), (max-width: 760px) {
+  .hint--pointer { display: none; }
+  .hint--touch { display: inline; }
+}
+
+/* --- narrow screens: the dock becomes a scroll strip ---------------------- */
+.bars.is-strip {
+  justify-content: flex-start;
+  overflow-x: auto;
+  overflow-y: hidden;
+  min-height: 340px;
+  padding-bottom: var(--space-sm);
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+}
+/* no hover to reveal the pack, so show it whole from the start */
+.bars.is-strip .bar {
+  scroll-snap-align: center;
+  background-size: auto 74%, cover;
+  background-position: 50% 26%, center;
+}
+.bars.is-strip .bar__spine { align-content: end; justify-items: start; padding: 1rem; }
+.bars.is-strip .bar__country { writing-mode: horizontal-tb; rotate: none; }
+.bars.is-strip.is-open .bar { filter: none; opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .bar, .bar__spine, .bar__detail { transition: none; }
+}

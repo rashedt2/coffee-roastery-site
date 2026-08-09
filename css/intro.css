@@ -1,0 +1,97 @@
+/* ==========================================================================
+   Intro — the logo arrives in pieces and assembles itself.
+   Mirror image of the hero: the cup comes apart, the mark comes together.
+   ========================================================================== */
+
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  background: var(--bg);
+  transition: opacity 620ms var(--ease-out), visibility 620ms;
+}
+
+/* Locked while the intro plays so the hero can't be scrolled underneath. */
+body.is-intro { overflow: hidden; }
+
+.intro.is-done {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.intro__logo {
+  width: min(420px, 66vw);
+  filter: drop-shadow(0 24px 60px rgba(0, 0, 0, .8));
+}
+.intro__logo svg { display: block; width: 100%; height: auto; }
+
+/* Every layer transforms about its own centre, in SVG user units. */
+.intro__logo [data-layer] {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+}
+
+/* --- resting state each layer animates toward ---------------------------- */
+@keyframes layer-settle {
+  from { opacity: 0; transform: var(--from); }
+  to   { opacity: 1; transform: none; }
+}
+
+.intro.is-playing [data-layer] {
+  animation: layer-settle var(--dur, 900ms) var(--ease-out) var(--delay, 0ms) both;
+}
+
+/* --- where each piece starts ---
+   The stack is pulled apart vertically, exactly like the exploded cup. */
+.intro__logo [data-layer="badge"]     { --from: scale(0.93);           --delay: 0ms;   --dur: 620ms; }
+.intro__logo [data-layer="star"]      { --from: translateY(-26px) scale(0.4) rotate(-120deg);
+                                                                       --delay: 200ms; --dur: 750ms; }
+.intro__logo [data-layer="wordmark"]  { --from: translateY(-13px) scale(0.96);
+                                                                       --delay: 320ms; --dur: 680ms; }
+.intro__logo [data-layer="swash-l"]   { --from: translateX(-16px);     --delay: 620ms; --dur: 580ms; }
+.intro__logo [data-layer="swash-r"]   { --from: translateX(16px);      --delay: 620ms; --dur: 580ms; }
+
+/* letters of COFFEE ride in one after another */
+.intro__logo [data-letter] {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+}
+.intro.is-playing [data-letter] {
+  animation: layer-settle 520ms var(--ease-out) var(--delay) both;
+  --from: translateY(9px);
+}
+
+/* thin progress hairline under the mark */
+.intro__bar {
+  position: absolute;
+  bottom: 18vh;
+  left: 50%;
+  translate: -50% 0;
+  width: min(180px, 40vw);
+  height: 1px;
+  background: var(--border);
+  overflow: hidden;
+}
+.intro__bar i {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: var(--brand-red);
+  transform-origin: left;
+  scale: 0 1;
+}
+.intro.is-playing .intro__bar i {
+  animation: intro-bar 1500ms var(--ease-out) both;
+}
+@keyframes intro-bar { to { scale: 1 1; } }
+
+/* Nothing to assemble if the visitor asked for less motion — the site is
+   simply there, and .intro is never inserted (see js/intro.js). */
+@media (prefers-reduced-motion: reduce) {
+  .intro, .intro__bar { display: none; }
+}

@@ -1,0 +1,59 @@
+/* ==========================================================================
+   Dimitri's Coffee — design tokens
+   Brand colours come from the logo SVG; product colours are sampled directly
+   out of the hero render so the page and the cup share one palette.
+   ========================================================================== */
+
+:root {
+  /* --- brand ------------------------------------------------------------ */
+  --brand-red:      #ED3035;
+  --brand-red-dim:  #C41E23;
+  --brand-ink:      #231F20;
+
+  /* --- product (sampled from assets/img/cup-exploded.png) --------------- */
+  --crema:    #CFAA67;
+  --milk:     #BFB5AA;
+  --caramel:  #9E5E0F;
+  --espresso: #340F01;
+  --slate:    #444346;
+
+  /* --- surfaces --------------------------------------------------------- */
+  /* --bg MUST stay pure black: it has to match the frame backgrounds
+     (measured at rgb(0,0,0)–rgb(1,1,1)) or a seam appears round the canvas. */
+  --bg:         #000000;
+  --surface-1:  #0A0A0A;
+  --surface-2:  #141414;
+  --border:     #262626;
+  --border-lit: #3A3A3A;
+
+  /* --- text ------------------------------------------------------------- */
+  --text:        #F5F5F5;
+  --text-muted:  #8A8A8A;
+  --text-faint:  #5A5A5A;
+
+  /* --- type ------------------------------------------------------------- */
+  --font-display: 'Archivo Black', 'Impact', sans-serif;
+  --font-body:    'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono:    'JetBrains Mono', ui-monospace, monospace;
+
+  /* fluid scale — clamp(min, preferred, max) */
+  --step-hero: clamp(2.75rem, 7vw, 6rem);
+  --step-h2:   clamp(1.75rem, 3.5vw, 3rem);
+  --step-h3:   clamp(1.15rem, 1.8vw, 1.5rem);
+  --step-body: clamp(0.95rem, 1.1vw, 1.0625rem);
+  --step-label: 0.6875rem;
+
+  /* --- space ------------------------------------------------------------ */
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 2rem;
+  --space-lg: 4rem;
+  --space-xl: 8rem;
+
+  --shell: min(1440px, 92vw);
+
+  /* --- motion ----------------------------------------------------------- */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 180ms;
+  --dur-mid:  420ms;
+}

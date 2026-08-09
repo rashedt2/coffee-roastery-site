@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dimitri's Coffee — Specialty Coffee Roasters, Amman</title>
+<meta name="description" content="Roasted with pride, from Jordan to the world. Scroll to take the cup apart.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/intro.css">
+
+<!-- first frame doubles as the poster, so the hero is never an empty box -->
+<link rel="preload" as="image" href="assets/frames/f_001.webp">
+<link rel="preload" as="fetch" href="assets/brand/dimitris-logo.svg" crossorigin>
+
+<!-- With no JS the overlay would never clear, so hide it outright. -->
+<noscript><style>.intro{display:none}body.is-intro{overflow:auto}</style></noscript>
+</head>
+<body class="is-intro">
+
+<!-- the brand's eight-pointed star, reused as a bullet throughout -->
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+  <symbol id="star" viewBox="0 0 24 24">
+    <path d="M12 0 13.8 9 21 3.5 15.5 10.7 24 12 15.5 13.3 21 20.5 13.8 15 12 24 10.2 15 3 20.5 8.5 13.3 0 12 8.5 10.7 3 3.5 10.2 9Z"/>
+  </symbol>
+</svg>
+
+<!-- Cover: the mark arrives in pieces and pulls itself together. Filled and
+     driven by js/intro.js; click anywhere to skip. -->
+<div class="intro" role="presentation">
+  <div class="intro__logo"></div>
+  <div class="intro__bar"><i></i></div>
+</div>
+
+<header class="nav">
+  <a href="#top" aria-label="Dimitri's Coffee — home">
+    <img class="nav__logo" src="assets/brand/dimitris-logo.svg" alt="Dimitri's Coffee">
+  </a>
+  <nav>
+    <ul class="nav__links">
+      <li><a href="#story">Our Story</a></li>
+      <li><a href="coffee.html">Coffee</a></li>
+      <li><a href="#locations">Locations</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+  <a class="btn" href="#locations">Find us</a>
+</header>
+
+<main id="top">
+
+  <!-- ================= hero ================= -->
+  <section class="hero" aria-label="A latte, taken apart layer by layer">
+    <div class="hero__stage">
+      <div class="hero__intro">
+        <h1>Look<br><em>closer</em></h1>
+        <p>Scroll to take the cup apart — crema, milk, body, and the
+           espresso we've spent twelve years learning to roast.</p>
+      </div>
+
+      <div class="hero__frame">
+
+        <canvas class="hero__canvas" width="720" height="720"
+                role="img"
+                aria-label="A glass latte separating into crema, steamed milk, coffee body and espresso"></canvas>
+
+        <div class="ann ann--right ann--1" data-at="0.34" style="--layer: var(--crema)">
+          <div class="ann__rule"></div>
+          <p class="ann__name">01 — Crema</p>
+          <p class="ann__body">The golden cap. Fine, tight bubbles that only form when the
+            beans were roasted days ago, not months.</p>
+        </div>
+
+        <div class="ann ann--left ann--2" data-at="0.46" style="--layer: var(--milk)">
+          <div class="ann__rule"></div>
+          <p class="ann__name">02 — Steamed milk</p>
+          <p class="ann__body">Stretched to 60°C. Any hotter and the sugars scorch —
+            the sweetness lives in the temperature.</p>
+        </div>
+
+        <div class="ann ann--right ann--3" data-at="0.58" style="--layer: var(--crema)">
+          <div class="ann__rule"></div>
+          <p class="ann__name">03 — The body</p>
+          <p class="ann__body">Where milk meets coffee. This is the band people taste
+            first and remember longest.</p>
+        </div>
+
+        <div class="ann ann--left ann--4" data-at="0.70" style="--layer: #8B4A2F">
+          <div class="ann__rule"></div>
+          <p class="ann__name">04 — Espresso</p>
+          <p class="ann__body">Eighteen grams, twenty-five seconds, single origin.
+            Everything above it is built on this.</p>
+        </div>
+
+        <div class="ann ann--right ann--5" data-at="0.82" style="--layer: var(--slate)">
+          <div class="ann__rule"></div>
+          <p class="ann__name">05 — The glass</p>
+          <p class="ann__body">Double-walled, so it holds the heat without burning
+            the hand. The last sip drinks like the first.</p>
+        </div>
+
+      </div>
+
+      <div class="rail" aria-hidden="true">
+        <span class="rail__dot" data-at="0"></span>
+        <span class="rail__dot" data-at="0.34"></span>
+        <span class="rail__dot" data-at="0.46"></span>
+        <span class="rail__dot" data-at="0.58"></span>
+        <span class="rail__dot" data-at="0.70"></span>
+        <span class="rail__dot" data-at="0.82"></span>
+      </div>
+
+      <div class="cue" aria-hidden="true">
+        <span class="cue__line"></span>
+        Scroll
+      </div>
+
+      <div class="loader">
+        <div class="loader__bar"><div class="loader__fill"></div></div>
+        <div class="loader__pct">000%</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= statement ================= -->
+  <section class="statement" id="story">
+    <div class="shell">
+      <p class="eyebrow"><svg class="star"><use href="#star"/></svg> Our story</p>
+
+      <div class="statement__grid">
+        <h2>Roasted with pride,<br>from Jordan<br>to the world</h2>
+        <div>
+          <p>Dimitri's began in Amman in 2014, started by three brothers — Waleed,
+             Salah Aldin and Hisham Abubaker — with one question they couldn't
+             let go of: <strong>why does good coffee have to come from somewhere else?</strong></p>
+          <p>Hisham spent the next stretch of his life in more than fifteen countries
+             across Europe, Africa and East Asia, sitting in roasteries and tasting
+             rooms, learning the chemistry of the roast from the people who wrote it.</p>
+          <p>The roaster they came home to build was <strong>designed by one of the
+             brothers and assembled by Jordanian engineers</strong>. Every bean we sell
+             still passes through it.</p>
+        </div>
+      </div>
+
+      <div class="facts">
+        <div class="fact"><div class="fact__num">2014</div><div class="fact__label">Established in Amman</div></div>
+        <div class="fact"><div class="fact__num">04</div><div class="fact__label">Locations</div></div>
+        <div class="fact"><div class="fact__num">15+</div><div class="fact__label">Countries sourced</div></div>
+        <div class="fact"><div class="fact__num">100%</div><div class="fact__label">Roasted in Jordan</div></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot shell">
+    <p class="foot__note">Concept design — not the official Dimitri's Coffee website.
+       Brand marks belong to Dimitri's Coffee.</p>
+    <p>Amman, Jordan</p>
+  </footer>
+
+</main>
+
+<script src="js/intro.js"></script>
+<script src="js/hero.js"></script>
+</body>
+</html>

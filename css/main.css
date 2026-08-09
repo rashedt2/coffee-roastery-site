@@ -1,0 +1,392 @@
+/* ==========================================================================
+   Dimitri's Coffee — page 1 (home)
+   ========================================================================== */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: var(--step-body);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+h1, h2, h3 { margin: 0; font-weight: 400; line-height: 1.05; }
+
+.shell { width: var(--shell); margin-inline: auto; }
+
+/* mono eyebrow used above every section title */
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--step-label);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+.eyebrow .star { width: 9px; height: 9px; fill: var(--brand-red); flex: none; }
+
+/* ---------- nav ----------------------------------------------------------- */
+.nav {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  width: var(--shell);
+  margin-inline: auto;
+  padding: var(--space-sm) 0;
+  transition: opacity var(--dur-mid) var(--ease-out);
+}
+.nav__logo { display: block; width: 78px; height: auto; flex: none; }
+
+.nav__links {
+  display: flex;
+  gap: clamp(1rem, 2.5vw, 2.25rem);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.nav__links a {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 0.875rem;
+  letter-spacing: 0.01em;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+.nav__links a:hover,
+.nav__links a:focus-visible { color: var(--text); }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: 0.6rem 1.35rem;
+  border: 1px solid var(--border-lit);
+  border-radius: 100px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 0.8125rem;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background var(--dur-fast) var(--ease-out),
+              border-color var(--dur-fast) var(--ease-out);
+}
+.btn:hover, .btn:focus-visible {
+  background: var(--brand-red);
+  border-color: var(--brand-red);
+}
+
+/* ---------- hero ---------------------------------------------------------- */
+/* The tall .hero provides the scroll distance; .hero__stage sticks inside it
+   and the scroll position through .hero drives the frame index. */
+.hero { position: relative; height: 460vh; }
+
+.hero__stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+/* square box the canvas and every annotation are positioned against.
+   Sized so the leader lines still fit either side at 1280px and up. */
+.hero__frame {
+  position: relative;
+  width: min(66svh, 40vw);
+  aspect-ratio: 1;
+}
+.hero__canvas { display: block; width: 100%; height: 100%; }
+
+/* --- headline, fades out as the cup opens ---
+   Anchored to the stage, not the frame, so it clears the cup entirely. */
+.hero__intro {
+  position: absolute;
+  top: 50%;
+  left: max(4vw, 1.5rem);
+  translate: 0 -50%;
+  width: min(30ch, 30vw);
+  z-index: 4;
+  pointer-events: none;
+}
+.hero__intro h1 {
+  font-family: var(--font-display);
+  font-size: var(--step-hero);
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+.hero__intro h1 em { font-style: normal; color: var(--brand-red); }
+.hero__intro p {
+  margin: var(--space-sm) 0 0;
+  color: var(--text-muted);
+  max-width: 34ch;
+}
+
+/* --- layer annotations --- */
+.ann {
+  position: absolute;
+  z-index: 2;
+  width: min(20ch, 20vw);
+  opacity: 0;
+  translate: 0 8px;
+  transition: opacity 460ms var(--ease-out), translate 460ms var(--ease-out);
+  pointer-events: none;
+}
+.ann.is-on { opacity: 1; translate: 0 0; }
+
+.ann__rule {
+  height: 1px;
+  background: linear-gradient(90deg, var(--layer, var(--brand-red)), transparent);
+  margin-bottom: 0.55rem;
+}
+.ann__name {
+  font-family: var(--font-mono);
+  font-size: var(--step-label);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--layer, var(--text));
+  margin: 0 0 0.3rem;
+}
+.ann__body { margin: 0; font-size: 0.8125rem; line-height: 1.5; color: var(--text-muted); }
+
+/* Sides. The rule always fades away from the cup, so it reads as a leader line. */
+.ann--right { left: 100%;  margin-left:  var(--ann-gap, 2.5rem); }
+.ann--left  { right: 100%; margin-right: var(--ann-gap, 2.5rem); text-align: right; }
+.ann--left .ann__rule { background: linear-gradient(270deg, var(--layer, var(--brand-red)), transparent); }
+
+/* Vertical anchors — each rule sits just above the disc it points at.
+   Spread so that same-side neighbours (1/3/5 right, 2/4 left) keep clear of
+   each other even when a short window shrinks the frame. */
+.ann--1 { top: 5%; }
+.ann--2 { top: 18%; }
+.ann--3 { top: 31%; }
+.ann--4 { top: 44%; }
+.ann--5 { top: 68%; }
+
+/* --- progress rail --- */
+.rail {
+  position: absolute;
+  right: max(2vw, 1rem);
+  top: 50%;
+  translate: 0 -50%;
+  display: grid;
+  gap: 0.75rem;
+  z-index: 3;
+}
+.rail__dot {
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: var(--border-lit);
+  transition: background var(--dur-fast) var(--ease-out), scale var(--dur-fast) var(--ease-out);
+}
+.rail__dot.is-on { background: var(--brand-red); scale: 1.6; }
+
+/* --- scroll cue --- */
+.cue {
+  position: absolute;
+  bottom: var(--space-md);
+  left: 50%;
+  translate: -50% 0;
+  z-index: 3;
+  display: grid;
+  justify-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: var(--step-label);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  transition: opacity var(--dur-mid) var(--ease-out);
+}
+.cue__line { width: 1px; height: 34px; background: linear-gradient(var(--text-faint), transparent); }
+
+/* --- loader --- */
+.loader {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: var(--space-sm);
+  background: var(--bg);
+  transition: opacity var(--dur-mid) var(--ease-out);
+}
+.loader.is-done { opacity: 0; pointer-events: none; }
+.loader__bar { width: 140px; height: 2px; background: var(--border); overflow: hidden; }
+.loader__fill { height: 100%; width: 0%; background: var(--brand-red); transition: width 140ms linear; }
+.loader__pct {
+  font-family: var(--font-mono);
+  font-size: var(--step-label);
+  letter-spacing: 0.2em;
+  color: var(--text-faint);
+}
+
+/* ---------- intro copy below the hero ------------------------------------- */
+.statement { padding: var(--space-xl) 0; border-top: 1px solid var(--border); }
+.statement__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: var(--space-lg);
+  align-items: start;
+  margin-top: var(--space-md);
+}
+.statement h2 {
+  font-family: var(--font-display);
+  font-size: var(--step-h2);
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+}
+.statement p { margin: 0 0 var(--space-sm); color: var(--text-muted); max-width: 62ch; }
+.statement p strong { color: var(--text); font-weight: 500; }
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 1px;
+  margin-top: var(--space-lg);
+  background: var(--border);
+  border: 1px solid var(--border);
+}
+.fact { background: var(--bg); padding: var(--space-md) var(--space-sm); }
+.fact__num {
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 3.4vw, 2.75rem);
+  line-height: 1;
+  color: var(--crema);
+}
+.fact__label {
+  font-family: var(--font-mono);
+  font-size: var(--step-label);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  margin-top: 0.6rem;
+}
+
+/* ---------- inner pages --------------------------------------------------- */
+/* The nav is fixed, so inner pages need to clear it themselves. */
+.page__body { padding-top: clamp(6rem, 12vh, 9rem); }
+
+.page__head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-lg);
+  align-items: end;
+  margin-top: var(--space-sm);
+}
+.page__title {
+  font-family: var(--font-display);
+  font-size: var(--step-h2);
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+}
+.page__lede { margin: 0; color: var(--text-muted); max-width: 56ch; }
+
+@media (max-width: 900px) {
+  .page__head { grid-template-columns: 1fr; gap: var(--space-sm); align-items: start; }
+}
+
+/* ---------- footer -------------------------------------------------------- */
+.foot {
+  border-top: 1px solid var(--border);
+  padding: var(--space-md) 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.8125rem;
+  color: var(--text-faint);
+}
+.foot__note { max-width: 52ch; }
+
+/* ---------- responsive ---------------------------------------------------- */
+/* Short windows — a laptop with browser chrome lands around 700–780px of
+   viewport. The callout anchors are a percentage of the frame, but the text
+   height is not, so the blocks close on each other. Tighten the type first,
+   and below 720px keep the labels and drop the copy. */
+@media (max-height: 860px) {
+  .ann { width: min(24ch, 21vw); }
+  .ann__body { font-size: 0.75rem; line-height: 1.4; }
+  .ann__name { margin-bottom: 0.2rem; }
+  .ann__rule { margin-bottom: 0.4rem; }
+}
+@media (max-height: 720px) {
+  .ann__body { display: none; }
+}
+
+/* Tablet — headline drops to the top so the cup keeps the middle. */
+@media (max-width: 1100px) {
+  .hero__frame { width: min(56svh, 44vw); }
+  .ann { --ann-gap: 1.25rem; width: min(18ch, 21vw); }
+  .ann__body { font-size: 0.75rem; }
+  .hero__intro {
+    top: 12svh;
+    translate: none;
+    width: min(34ch, 40vw);
+  }
+}
+
+@media (max-width: 900px) {
+  .nav__links { display: none; }
+  .hero { height: 380vh; }
+  .hero__frame { width: min(48svh, 86vw); }
+
+  /* stack the copy above the cup instead of beside it */
+  .hero__intro {
+    top: 11svh;
+    left: 50%;
+    translate: -50% 0;
+    width: min(92vw, 38ch);
+    text-align: center;
+  }
+  .hero__intro p { margin-inline: auto; font-size: 0.875rem; }
+
+  /* No room for side callouts on a phone: pin one strip under the cup and let
+     each layer's label replace the last as it separates. */
+  .ann {
+    --ann-gap: 0;
+    top: auto !important;
+    bottom: -6.5rem;
+    left: 50% !important;
+    right: auto !important;
+    margin: 0 !important;
+    translate: -50% 8px;
+    width: min(90vw, 34ch);
+    text-align: center !important;
+  }
+  .ann.is-on { translate: -50% 0; }
+  .ann__rule { background: linear-gradient(90deg, transparent, var(--layer), transparent) !important; }
+  /* later labels paint over earlier ones */
+  .ann--1 { z-index: 2; } .ann--2 { z-index: 3; } .ann--3 { z-index: 4; }
+  .ann--4 { z-index: 5; } .ann--5 { z-index: 6; }
+
+  .rail { display: none; }
+  .cue { display: none; }
+  .statement__grid { grid-template-columns: 1fr; gap: var(--space-md); }
+}
+
+/* Users who ask for less motion get the finished still, not a scroll movie. */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .hero { height: auto; }
+  .hero__stage { position: static; height: auto; padding: 22svh 0 var(--space-xl); }
+  .hero__intro { position: static; translate: none; width: auto; margin-bottom: var(--space-md); }
+  .ann, .cue, .rail { display: none; }
+  .ann { transition: none; }
+}
